@@ -1,4 +1,4 @@
-# Order Book (`orderbook1`) — Architecture, Implementation & Performance Summary
+# Order Book (`orderbook`) — Architecture, Implementation & Performance Summary
 
 A full-stack limit order book monorepo engineered from an initial Excalidraw plan to a sub-100µs, crash-recoverable matching system (**119.6× lower server latency** than the initial v1 baseline).
 
@@ -7,7 +7,7 @@ A full-stack limit order book monorepo engineered from an initial Excalidraw pla
 ## 1. Monorepo Structure
 
 ```text
-orderbook1/
+orderbook/
 ├── apps/
 │   ├── api/                 # @orderbook/api — Native node:http server, WAL, cold-path Postgres sync (:3001)
 │   └── web/                 # @orderbook/web — Vite + React + Tailwind live trading UI (:5173)
@@ -19,7 +19,7 @@ orderbook1/
 │   └── bench-api.mjs        # Isolated end-to-end HTTP + WAL + Cold Postgres benchmark runner
 ├── excalidraw/
 │   └── diagram.excalidraw   # Initial architecture & build plan diagram
-├── docker-compose.yml       # PostgreSQL 16 (orderbook1-postgres on :5432, volume orderbook1_postgres_data)
+├── docker-compose.yml       # PostgreSQL 16 (orderbook-postgres on :5432, volume postgres_data)
 └── docs/
     └── PROJECT_SUMMARY.md   # This document
 ```
@@ -37,7 +37,7 @@ flowchart LR
     AVL["Matching Engine\n@orderbook/orderbook\n(Persistent AVL Tree)"]
     WAL["Write-Ahead Log\ndata/orderbook.wal\n(fs.writeSync ~12µs)"]
     COLD["Cold-Path Archiver\ncold-sync.ts\n(Batch 50ms / 250 orders)"]
-    PG["PostgreSQL 16\norderbook1-postgres :5432\n(Single-CTE Upsert)"]
+    PG["PostgreSQL 16\norderbook-postgres :5432\n(Single-CTE Upsert)"]
 
     UI -->|"POST /api/bid, /api/ask\n(Vite proxy + CORS)"| HTTP
     HTTP -->|"SSE /api/stream"| UI

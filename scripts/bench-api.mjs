@@ -31,19 +31,19 @@ function fmtMs(ms) {
 function ensureBenchDatabase() {
   try {
     const exists = execSync(
-      `docker exec orderbook1-postgres psql -U orderbook -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='${BENCH_DB_NAME}'"`,
+      `docker exec orderbook-postgres psql -U orderbook -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='${BENCH_DB_NAME}'"`,
       { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
     ).trim();
 
     if (exists !== "1") {
       execSync(
-        `docker exec orderbook1-postgres psql -U orderbook -d postgres -c "CREATE DATABASE ${BENCH_DB_NAME};"`,
+        `docker exec orderbook-postgres psql -U orderbook -d postgres -c "CREATE DATABASE ${BENCH_DB_NAME};"`,
         { stdio: "ignore" },
       );
     }
 
     execSync(
-      `docker exec orderbook1-postgres psql -U orderbook -d ${BENCH_DB_NAME} -c "DROP TABLE IF EXISTS trades, orders;"`,
+      `docker exec orderbook-postgres psql -U orderbook -d ${BENCH_DB_NAME} -c "DROP TABLE IF EXISTS trades, orders;"`,
       { stdio: "ignore" },
     );
     return true;
