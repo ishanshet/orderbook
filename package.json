@@ -1,0 +1,17 @@
+{
+  "name": "orderbook-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:api": "pnpm --filter @orderbook/api dev",
+    "dev:web": "pnpm --filter @orderbook/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "bench:engine": "pnpm --filter @orderbook/orderbook bench",
+    "bench:api": "node scripts/bench-api.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}
